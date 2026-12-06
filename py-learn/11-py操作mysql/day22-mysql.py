@@ -8,7 +8,7 @@ conn = Connection(
     user = "root",
     password = "Root2026.mysql"
 )
-print(conn.get_server_info())
+# print(conn.get_server_info())
 # 执行费查询性质的sql
 cursor = conn.cursor()  # 获取到游标对象
 # 选择数据库
