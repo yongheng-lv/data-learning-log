@@ -14,4 +14,4 @@ cursor = conn.cursor()  # 获取到游标对象
 # 选择数据库
 conn.select_db("test")
 # 执行SQL
-cursor.execute("create table test_pymysql2(id int)")
+cursor.execute("create table test_pymysql1(id int)")
