@@ -2,10 +2,16 @@
 python pymysql 库的基础操作
 """
 from pymysql import Connection
-coon = Connection(
+conn = Connection(
     host = "localhost",
     port = 3306,
     user = "root",
     password = "Root2026.mysql"
 )
-print(coon.get_server_info())
+print(conn.get_server_info())
+# 执行费查询性质的sql
+cursor = conn.cursor()  # 获取到游标对象
+# 选择数据库
+conn.select_db("test")
+# 执行SQL
+cursor.execute("create table test_pymysql2(id int)")
