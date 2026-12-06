@@ -1,10 +1,9 @@
 -- Active: 1796308416928@@127.0.0.1@3306@learn_sql
-库的相关操作
-*/
+/* 库的相关操作 */
 # 查看数据库
 show databases;
 # 创建数据库
-create database test [charset utf8];
+create database test charset utf8;
 show databases;
 # 删除数据库
 drop database test;
