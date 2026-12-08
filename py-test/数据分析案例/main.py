@@ -1,3 +1,5 @@
+import os
+
 from file_define import FileReader, TextFileReader, JsonFileReader
 from data_define import Record
 from pyecharts.charts import Bar
@@ -25,4 +27,7 @@ bar.add_yaxis("销售额", list(data_dict.values()), label_opts=LabelOpts(
 bar.set_global_opts(
     title_opts= TitleOpts(title = "每日销售额")
 )
-bar.render("/Users/wulixiwa/py-learning/py-test/数据分析案例/每日销售额柱状图.html")
+# 输出到脚本同级目录，避免硬编码绝对路径
+output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "每日销售额柱状图.html")
+bar.render(output_path)
+print(f"已生成：{output_path}")
