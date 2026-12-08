@@ -5,4 +5,4 @@ create table orders(
     order_id varchar(255),
     money int,
     province varchar(10)
-)
+);

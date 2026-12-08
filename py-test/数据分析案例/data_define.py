@@ -10,4 +10,4 @@ class Record:
         self.province = province        # 订单省份
 
     def __str__(self):
-        return f"{self.data}{self.order_id}{self.money}{self.province}"
+        return f"{self.date}{self.order_id}{self.money}{self.province}"
