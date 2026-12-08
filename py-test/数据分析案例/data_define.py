@@ -3,8 +3,8 @@
 """
 class Record:
 
-    def __init__(self, data, order_id, money, province):
-        self.data = data                # 订单日期
+    def __init__(self, date, order_id, money, province):
+        self.date = date                # 订单日期
         self.order_id = order_id        # 订单id
         self.money = money              # 订单金额
         self.province = province        # 订单省份
