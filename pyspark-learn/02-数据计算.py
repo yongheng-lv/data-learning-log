@@ -5,5 +5,6 @@ rdd = sc.parallelize([1,2, 3, 4, 5])
 # 通过map方法将数据都乘10
 def func(data):
     return data * 10
-rdd1 = rdd.map(func)
+rdd1 = rdd.map(func).map(lambda x: x + 5)   # 链式调用
+# rdd1 = rdd.map(lambda x: x * 10)  # 匿名函数直接调用
 print(rdd1.collect())
