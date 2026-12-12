@@ -17,4 +17,6 @@ city_with_money_rdd = dict_rdd.map(lambda x: (x['areaName'], int(x['money'])))
 city_money = city_with_money_rdd.reduceByKey(lambda a, b: a + b)
 # 降序排列
 money_sort = city_money.sortBy(lambda x: x[1], ascending = False, numPartitions = 1)
-print(money_sort.collect())
+# 需求2
+category_rdd = dict_rdd.map(lambda x: x['category']).distinct()
+print(category_rdd.collect())
