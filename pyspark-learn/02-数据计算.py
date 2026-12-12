@@ -8,6 +8,10 @@ def func(data):
 rdd1 = rdd.map(func).map(lambda x: x + 5)   # 链式调用
 # rdd1 = rdd.map(lambda x: x * 10)  # 匿名函数直接调用
 # print(rdd1.collect())
+# flatMap算子
 rdd = sc.parallelize(["itheima 555", "111 666", "itcast itheima ithrima"])
-rdd2 = rdd.flatMap(lambda x: x.split(" "))
+rdd2 = rdd.flatMap(lambda x: x.split(" "))  # 解除嵌套+map功能
+# print(rdd2.collect())
+rdd = sc.parallelize([('男',99),('女',99),('男',88),('女',66)])
+rdd2 = rdd.reduceByKey(lambda a, b: a + b)
 print(rdd2.collect())
