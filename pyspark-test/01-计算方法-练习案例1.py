@@ -11,5 +11,7 @@ word = rdd.flatMap(lambda x: x.split(" "))
 # 将所有单词换成二元元组
 word_one = word.map(lambda word: (word, 1))
 # 分组求和
-word_one_rdd = word_one.reduceByKey(lambda a, b: a + b)
-print(word_one_rdd.collect())
+result = word_one.reduceByKey(lambda a, b: a + b)
+# 对结果进行降序
+final = result.sortBy(lambda x: x[1], ascending = False, numPartitions = 1)
+print(final.collect())
