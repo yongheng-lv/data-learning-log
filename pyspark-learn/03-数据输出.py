@@ -1,5 +1,7 @@
 from pyspark import SparkConf, SparkContext
 conf = SparkConf().setMaster("local[8]").setAppName("text_spark")
+# SparkConf对象设置属性全局并行度为1
+conf.set("spark.default.parallelism","1")
 sc = SparkContext(conf=conf)
     # 输出为python对象
 rdd = sc.parallelize([1, 2, 3, 4, 5])
