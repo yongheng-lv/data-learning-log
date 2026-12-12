@@ -19,4 +19,8 @@ city_money = city_with_money_rdd.reduceByKey(lambda a, b: a + b)
 money_sort = city_money.sortBy(lambda x: x[1], ascending = False, numPartitions = 1)
 # 需求2
 category_rdd = dict_rdd.map(lambda x: x['category']).distinct()
-print(f"需求二："{category_rdd.collect()})
+print("需求二的结果：",category_rdd.collect())
+# 需求三
+beijing = dict_rdd.flatMap(lambda x: x['areaName'] == '北京')
+beijing_category = beijing.map(lambda x: x['category']).distinct()
+print("需求三的结果是：",beijing_category.collect())
