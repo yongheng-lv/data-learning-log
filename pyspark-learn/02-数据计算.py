@@ -1,0 +1,8 @@
+from pyspark import SparkConf, SparkContext
+conf = SparkConf().setMaster("local[8]").setAppName("text_spark")
+sc = SparkContext(conf=conf)
+rdd = sc.parallelize([1,2, 3, 4, 5])
+# 通过map方法将数据都乘10
+def func(data):
+    return data * 10
+rdd1 = rdd.map(func)
