@@ -1,10 +1,11 @@
 from pyspark import SparkConf, SparkContext
 conf = SparkConf().setMaster("local[8]").setAppName("text_spark")
-# SparkConf对象设置属性全局并行度为1
-conf.set("spark.default.parallelism","1")
+# 方式一：SparkConf对象设置属性全局并行度为1
+# conf.set("spark.default.parallelism","1")
 sc = SparkContext(conf=conf)
     # 输出为python对象
-rdd = sc.parallelize([1, 2, 3, 4, 5])
+# 方式二：在sc.parallelize([], 1) 设置属性全局并行度为1 针对单个rdd
+rdd = sc.parallelize([1, 2, 3, 4, 5], 1)
 # collect算子 输出rdd为list对象
 rdd_list: list = rdd.collect()  
 print(rdd_list,type(rdd_list))
