@@ -1,0 +1,18 @@
+"""
+需求，复制以上内容到文件中，使用Spark读取文件进行计算：
+•各个城市销售额排名，从大到小
+•全部城市，有哪些商品类别在售卖
+•北京市有哪些商品类别在售卖
+"""
+import json
+from pyspark import SparkContext, SparkConf
+conf = SparkConf().setMaster("local[*]").setAppName("text_spark")
+sc = SparkContext(conf=conf)
+rdd = sc.textFile("orders.txt")
+rdd1 = rdd.flatMap(lambda x: x.split("|"))
+dict_rdd = rdd1.map(lambda x: json.loads(x))
+# 二元转换
+city_with_money_rdd = dict_rdd.map(lambda x: (x['areaName'], int(x['money'])))
+# 聚组求和
+city_money = city_with_money_rdd.reduceByKey(lambda a, b: a + b)
+print(city_money.collect())
