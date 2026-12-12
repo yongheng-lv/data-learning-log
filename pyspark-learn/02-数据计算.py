@@ -24,3 +24,8 @@ print(rdd2.collect())
 rdd = sc.parallelize([1, 2, 3, 4, 5])
 rdd3 = rdd.filter(lambda num: num % 2 == 0)
 print(rdd3.collect())
+
+# distinct算子 去重 无需传参
+rdd = sc.parallelize([1 ,1, 2, 2, 3, 4, 4, 3, 5, 6, 7,  6])
+rdd4 = rdd.distinct()
+print(rdd4.collect())
