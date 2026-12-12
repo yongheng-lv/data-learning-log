@@ -26,6 +26,6 @@ time_heima = file_rdd.map(lambda x: x.split("\t")).\
 filter(lambda x: x[2] == '黑马程序员').\
 map(lambda x: (x[0][:2], 1)).\
 reduceByKey(lambda a, b: a + b).\
-sortBy(lambda x: x[1], asending = False, numPartitions = 1).\
+sortBy(lambda x: x[1], ascending = False, numPartitions = 1).\
 take(1)
 print(time_heima)
