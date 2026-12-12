@@ -15,3 +15,4 @@ result = word_one.reduceByKey(lambda a, b: a + b)
 # 对结果进行降序    ->排序算子sortBy
 final = result.sortBy(lambda x: x[1], ascending = False, numPartitions = 1)
 print(final.collect())
+sc.stop()

@@ -11,3 +11,7 @@ print(num)
 # take算子 取出rdd前N个元素,组成list返回
 take_rdd = rdd.take(3)
 print(take_rdd)
+# count算子 统计rdd中的数据个数
+count_rdd = rdd.count()
+print(count_rdd)
+sc.stop()
