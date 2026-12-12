@@ -15,4 +15,6 @@ dict_rdd = rdd1.map(lambda x: json.loads(x))
 city_with_money_rdd = dict_rdd.map(lambda x: (x['areaName'], int(x['money'])))
 # 聚组求和
 city_money = city_with_money_rdd.reduceByKey(lambda a, b: a + b)
-print(city_money.collect())
+# 降序排列
+money_sort = city_money.sortBy(lambda x: x[1], ascending = False, numPartitions = 1)
+print(money_sort.collect())
