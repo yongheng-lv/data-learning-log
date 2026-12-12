@@ -3,10 +3,13 @@
 """
 from pyspark import SparkContext, SparkConf
 conf = SparkConf().setMaster("local[*]").setAppName("text_spark")
-sc = SparkContext(xonf=conf)
+sc = SparkContext(conf=conf)
 # 读取数据文件
 rdd = sc.textFile("hello.txt")
 # 取出全部单词
-
+word = rdd.flatMap(lambda x: x.split(" "))
 # 将所有单词换成二元元组
+word_one = word.map(lambda word: (word, 1))
 # 分组求和
+word_one.reduceByKey(lambda a, b: a + b)
+print(word_one)
