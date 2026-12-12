@@ -21,3 +21,11 @@ words_top3 = file_rdd.\
                     sortBy(lambda x: x[1], ascending = False, numPartitions = 1).\
                         take(3)
 print("热门搜索词top3为:",words_top3)
+# 需求三 统计 黑马程序员 这个关键词在哪个时段被搜索的最多
+time_heima = file_rdd.map(lambda x: x.split("\t")).\
+filter(lambda x: x[2] == '黑马程序员').\
+map(lambda x: (x[0][:2], 1)).\
+reduceByKey(lambda a, b: a + b).\
+sortBy(lambda x: x[1], asending = False, numPartitions = 1).\
+take(1)
+print(time_heima)
