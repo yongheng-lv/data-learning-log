@@ -21,5 +21,6 @@ rdd2 = rdd.reduceByKey(lambda a, b: a + b)
 print(rdd2.collect())
 
 # filter算子 过滤数据
+rdd = sc.parallelize([1, 2, 3, 4, 5])
 rdd3 = rdd.filter(lambda num: num % 2 == 0)
 print(rdd3.collect())
