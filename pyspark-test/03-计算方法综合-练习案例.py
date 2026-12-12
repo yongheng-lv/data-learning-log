@@ -12,4 +12,12 @@ time_top3 = file_rdd.map(lambda x: x.split("\t")).\
             sortBy(lambda x: x[1], ascending = False, numPartitions = 1).\
             take(3)
 print("热门搜索时间top3为:",time_top3)
-# 需求二
+# 需求二 热门搜索词top3
+words_top3 = file_rdd.\
+    map(lambda x: x.split("\t")).\
+        map(lambda x: x[2]).\
+            map(lambda x: (x, 1)).\
+                reduceByKey(lambda a, b: a + b).\
+                    sortBy(lambda x: x[1], ascending = False, numPartitions = 1).\
+                        take(3)
+print("热门搜索词top3为:",words_top3)
