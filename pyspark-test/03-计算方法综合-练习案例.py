@@ -1,6 +1,7 @@
 import json
 from pyspark import SparkContext, SparkConf
 conf = SparkConf().setMaster("local[*]").setAppName("text_spark")
+conf.set("spark.default.parallelism", "1")
 sc = SparkContext(conf=conf)
 # 将文件转换为rdd
 file_rdd = sc.textFile("search_log.txt")
@@ -29,3 +30,7 @@ reduceByKey(lambda a, b: a + b).\
 sortBy(lambda x: x[1], ascending = False, numPartitions = 1).\
 take(1)
 print(time_heima)
+# 需求四 转换为json文件，写出到文件中
+file_rdd.map(lambda x: x.split("\t")).\
+map(lambda x: {"time": "x[0]", "user_id": "x[1]", "key_word": "x[2]", "rank1": "x[3]", "rank4": "x[4]", "url": x[5]}).\
+saveAsTextFile("output_json")
