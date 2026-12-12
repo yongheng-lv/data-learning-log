@@ -15,4 +15,4 @@ rdd2 = rdd.flatMap(lambda x: x.split(" "))  # 解除嵌套+map功能
 # reduceByKey算子 聚合分组
 rdd = sc.parallelize([('男',99),('女',99),('男',88),('女',66)])
 rdd2 = rdd.reduceByKey(lambda a, b: a + b)
-print(rdd2.collect())
+# print(rdd2.collect())
