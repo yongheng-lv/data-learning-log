@@ -1,7 +1,7 @@
 """
 python pymysql 库的基础操作
 """
-from pymysql import Connection
+from pymysql import Connection  # type: ignore[import-not-found]
 conn = Connection(
     host = "localhost",             # 主机名
     port = 3306,                    # 端口号
